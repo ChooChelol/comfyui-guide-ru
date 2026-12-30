@@ -1,6 +1,6 @@
 # Ночная почта · практикум ComfyUI на русском
 
-[**Скачать учебник**](https://github.com/ChooChelol/comfyui-guide-ru/releases/download/v1.0/START.html) · [Полный архив](https://github.com/ChooChelol/comfyui-guide-ru/releases/download/v1.0/ComfyUI-Workshop-RU-1.0.zip) · [Первые четыре урока](https://github.com/ChooChelol/comfyui-guide-ru/releases/download/v1.0/NightPost-Start-RU-1.0.zip)
+[**Читать онлайн**](https://choochelol.github.io/comfyui-guide-ru/) · [Скачать для офлайн-чтения](https://github.com/ChooChelol/comfyui-guide-ru/releases/download/v1.0/START.html) · [Полный архив](https://github.com/ChooChelol/comfyui-guide-ru/releases/download/v1.0/ComfyUI-Workshop-RU-1.0.zip) · [Первые четыре урока](https://github.com/ChooChelol/comfyui-guide-ru/releases/download/v1.0/NightPost-Start-RU-1.0.zip)
 
 Сначала вы сохраните одноцветный PNG без модели. Затем соберёте открытку с киоском под дождём и проверите, как на результат влияют текст, маски и настройки сэмплера. Дальше можно выбрать свой [маршрут](workshop/ROUTES.md): от обработки фотографий до видео, звука, 3D или собственной ноды.
 
@@ -10,9 +10,11 @@
 
 ## С чего начать
 
-1. Сохраните `START.html` из [релиза 1.0](https://github.com/ChooChelol/comfyui-guide-ru/releases/tag/v1.0) и откройте с диска в браузере. Для чтения интернет и Python не нужны. Внутри есть поиск, схемы, примеры и журнал. Для переноса записей экспортируйте журнал в JSON.
-2. Откройте [00.03](workshop/book/lessons/00.03.md). Перетащите файл `book/workflows/00/00.03.json` из архива в пустую вкладку ComfyUI, проверьте соединения `EmptyImage` с `PreviewImage` и `SaveImage`, нажмите **Run**.
+1. Откройте [первый практический урок](https://choochelol.github.io/comfyui-guide-ru/#00.03) прямо в браузере. Если ComfyUI ещё не установлен, начните с [выбора установки](https://choochelol.github.io/comfyui-guide-ru/#00.01). Для чтения без интернета сохраните `START.html` из [релиза 1.0](https://github.com/ChooChelol/comfyui-guide-ru/releases/tag/v1.0).
+2. В уроке 00.03 нажмите **Скачать JSON** или возьмите `book/workflows/00/00.03.json` из архива. Перетащите файл в пустую вкладку ComfyUI, проверьте соединения `EmptyImage` с `PreviewImage` и `SaveImage`, нажмите **Run**.
 3. В `output/NightPost/00-03/` появится бирюзовый PNG размером 640 × 384. Измените только ширину на 384 и повторите запуск. Если у вас уже есть полный чекпойнт SDXL, переходите к [открытке](workshop/book/lessons/00.06.md).
+
+Заметки и прогресс хранятся в браузере. Чтобы перенести их между сайтом и офлайн-копией, в [журнале](https://choochelol.github.io/comfyui-guide-ru/#journal) скачайте JSON и импортируйте его в другой версии книги.
 
 ## Что внутри
 
@@ -26,7 +28,7 @@
 
 ## Проверка и сборка
 
-В клоне репозитория готовая книга находится в `workshop/START.html`. Для проверки неизменённой копии с Python 3.11+ выполните из корня репозитория:
+В клоне репозитория готовая книга находится в `workshop/START.html`. [Сборка веб-версии для GitHub Pages](web/README.md) не меняет этот файл. Для проверки неизменённой копии с Python 3.11+ выполните из корня репозитория:
 
 ```sh
 cd workshop
