@@ -1,0 +1,4 @@
+Роль;Имя;Источник;Версия или SHA-256;Проверка;Возврат
+Редактор;ComfyUI;https://github.com/Comfy-Org/ComfyUI;0.46.0;Проверить сборку;Сохранённый профиль
+Интерфейс;comfyui-frontend-package;https://github.com/Comfy-Org/ComfyUI_frontend;1.59.6;Проверить видимость заметок;Снимок среды
+Граф;00.03.json;book/workflows/00/;90327c4f31dac8c4e16cd9ad64070f4a937e4fc13a6d14d4fa6b7bde6b23f641;PNG 640 × 384;Исходный JSON

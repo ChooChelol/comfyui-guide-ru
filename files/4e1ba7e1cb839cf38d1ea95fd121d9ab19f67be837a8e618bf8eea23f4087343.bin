@@ -1,0 +1,8 @@
+[project]
+name = "nightpost-lab"
+version = "1.0.0"
+description = "Три учебные ноды для ComfyUI с API V3"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+# torch и comfy_api даёт тестовая среда ComfyUI. Не переустанавливаем её зависимости.
+dependencies = []

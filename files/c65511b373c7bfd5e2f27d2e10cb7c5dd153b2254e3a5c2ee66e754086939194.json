@@ -1,0 +1,21 @@
+{
+  "1": {
+    "class_type": "EmptyImage",
+    "inputs": {
+      "batch_size": 1,
+      "color": 11350080,
+      "height": 320,
+      "width": 480
+    }
+  },
+  "3": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "NightPost/15-10/tile",
+      "images": [
+        "1",
+        0
+      ]
+    }
+  }
+}

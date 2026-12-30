@@ -1,0 +1,31 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "NP-chart.png"
+    }
+  },
+  "2": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "crop": "disabled",
+      "height": 320,
+      "image": [
+        "1",
+        0
+      ],
+      "upscale_method": "area",
+      "width": 480
+    }
+  },
+  "3": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "NightPost/15-11/area",
+      "images": [
+        "2",
+        0
+      ]
+    }
+  }
+}

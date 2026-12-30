@@ -1,0 +1,143 @@
+{
+  "method": "CPU: NumPy, Pillow, ffmpeg; не Blender, не запуск ComfyUI",
+  "views_azimuth_elevation_deg": {
+    "front": [
+      0,
+      0
+    ],
+    "side": [
+      90,
+      0
+    ],
+    "back": [
+      180,
+      0
+    ],
+    "left": [
+      -90,
+      0
+    ],
+    "angle": [
+      35,
+      14
+    ],
+    "bottom": [
+      0,
+      -90
+    ]
+  },
+  "ortho_width_cm": 46,
+  "bag": {
+    "meshes": 55,
+    "primitives": 55,
+    "triangles": 19976,
+    "with_uv0": 55,
+    "with_normals": 55,
+    "materials": 8,
+    "embedded_images": 1,
+    "textures": 1,
+    "with_base_texture": 1
+  },
+  "dimensions_xyz_cm": [
+    36.44,
+    36.485,
+    16.09
+  ],
+  "checker": {
+    "meshes": 55,
+    "primitives": 55,
+    "triangles": 19976,
+    "with_uv0": 55,
+    "with_normals": 55,
+    "materials": 8,
+    "embedded_images": 1,
+    "textures": 1,
+    "with_base_texture": 55
+  },
+  "geometry_checks": [
+    "GLB соответствует массивам рендера",
+    "Длина нормалей ≈ 1; все треугольники ненулевые и согласованы со средними нормалями",
+    "UV0 в [0,1]; оба PNG 1024×1024 декодированы и совпали с рисунками"
+  ],
+  "limits": "UV перекрываются, детали пересекаются, торцы ручки открыты внутри креплений. Не проверено для печати или игры.",
+  "negative_cli_exit_2": [
+    "uri",
+    "mode",
+    "sparse",
+    "short"
+  ],
+  "rgba_768_bbox": {
+    "front": [
+      77,
+      79,
+      691,
+      693
+    ],
+    "side": [
+      229,
+      79,
+      503,
+      693
+    ],
+    "back": [
+      77,
+      79,
+      691,
+      693
+    ],
+    "left": [
+      265,
+      79,
+      539,
+      693
+    ],
+    "angle": [
+      83,
+      86,
+      662,
+      724
+    ],
+    "bottom": [
+      77,
+      229,
+      691,
+      503
+    ],
+    "checker": [
+      83,
+      86,
+      662,
+      724
+    ]
+  },
+  "video": {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 512,
+    "height": 512,
+    "avg_frame_rate": "24/1",
+    "duration": "2.000000",
+    "nb_frames": "48",
+    "unique_decoded_frames": 48,
+    "azimuth_deg": [
+      0,
+      352.5
+    ],
+    "step_deg": 7.5,
+    "elevation_deg": "10 - 42 sin⁴(азимут/2)"
+  },
+  "sha256": {
+    "src/satchel3d.py": "7b0840306031b6e8854b810b3dc1790bc2bdf0e12e9dc9b3cfea29d052c2d84e",
+    "tools/glb_info.py": "d6cd09bbf7d8e63b072dfb7b477ef096d7395b9dd42591a24b2f250a063bea5e",
+    "assets/NP-3d-angle.png": "37b8454674e01a58fc8533f97c7767c6b771ac24c8d22e82709564a463554ef5",
+    "assets/NP-3d-back.png": "829e30586ecc796d557e33331a04e7359b5281136dba5a85bc51cf2bf95a6a0e",
+    "assets/NP-3d-bag.glb": "11c5653867e5a00ecef4ad4385de9393f77789119fb6916e0beba3b12402daa6",
+    "assets/NP-3d-bottom.png": "6c6f708cddf6f01b81f45238ada6eb8aedae0525ff43ea4eb409c4b1c7d6a628",
+    "assets/NP-3d-checker.glb": "8b06371d5893f683c2859d5d2144340ac722feba161900b814d2d481dfd1c9aa",
+    "assets/NP-3d-checker.png": "b38f7f71a5c3965e779f6da37fc0b5301fde282f45d2d548e4f8b94b41a480a5",
+    "assets/NP-3d-front.png": "7f0d67ba71918d6386c89961d9ad5b5ef4bcf49962e1543a0947b539c5f96031",
+    "assets/NP-3d-left.png": "461dc601d614be62773ffb9c6f466ef94db2bba693929973e9a1c8b1de6fd4dd",
+    "assets/NP-3d-side.png": "48da1b74809f26be709a3248ddb75364affb898c161304af853fa88a750abce3",
+    "assets/NP-3d-turn.mp4": "995294a3e323dff7929a1a3208bfa30325c19222f35aa0c71a18e299e99b068e"
+  }
+}

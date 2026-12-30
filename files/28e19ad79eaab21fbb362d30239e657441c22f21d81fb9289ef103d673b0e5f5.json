@@ -1,0 +1,66 @@
+{
+  "files": [
+    "tools/client/client.py",
+    "tools/client/test_client.py",
+    "tools/client/README.md",
+    "assets/NP-chart.png"
+  ],
+  "offline": {
+    "command": "python -B tools/client/test_client.py -v",
+    "fixtures_only": true,
+    "passed": [
+      "test_busy",
+      "test_finished_between_reads",
+      "test_lost",
+      "test_pending",
+      "test_png",
+      "test_preview",
+      "test_rejections",
+      "test_series",
+      "test_validation",
+      "test_redirect"
+    ],
+    "exit": 0
+  },
+  "dry_run": {
+    "empty card01": [
+      "480x320"
+    ],
+    "resize chart01 assets/NP-chart.png": [
+      "480x320"
+    ],
+    "series mail01 assets/NP-chart.png": [
+      "480x320",
+      "240x160"
+    ],
+    "input_png": "960x640",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ]
+  },
+  "local_get_only": {
+    "comfyui_version": "0.46.0",
+    "model_categories": 57,
+    "check_exit": 0,
+    "classes": [
+      "EmptyImage",
+      "ImageScale",
+      "LoadImage",
+      "SaveImage"
+    ],
+    "check_missing_exit": 1,
+    "check_missing_message": "Стоп: Нет класса NP_Missing_Example. Автоповтора нет."
+  },
+  "live": {
+    "details": "verification/coding.json",
+    "source_sha256": "f5e2aa77af27ee4dc02932d39d7a23c697c9d9d78beaf74e782ebb478c5c8a2f",
+    "server": "0.46.0",
+    "socket_success": true,
+    "series_pngs": 2,
+    "recovered_without_post": true,
+    "duplicate_refused": true
+  },
+  "scope": "Тесты с обрывом связи, исчезновением записи и разными моментами ответа — фикстуры. Прогон CLI, загрузка, WS, опрос, получение и повторная сверка PNG — отдельный реальный тест."
+}
