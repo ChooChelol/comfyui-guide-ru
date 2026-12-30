@@ -1,0 +1,56 @@
+{
+  "1": {
+    "class_type": "EmptyImage",
+    "inputs": {
+      "batch_size": 1,
+      "color": 1473926,
+      "height": 320,
+      "width": 480
+    }
+  },
+  "2": {
+    "class_type": "NPDimensions",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ]
+    }
+  },
+  "3": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "2",
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyImage",
+    "inputs": {
+      "batch_size": 3,
+      "color": 1473926,
+      "height": 64,
+      "width": 128
+    }
+  },
+  "5": {
+    "class_type": "NPDimensions",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "PreviewAny",
+    "inputs": {
+      "source": [
+        "5",
+        0
+      ]
+    }
+  }
+}

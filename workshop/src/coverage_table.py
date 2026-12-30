@@ -1,0 +1,38 @@
+"""Write portable evidence summaries for the current exported artifacts. Keep local job IDs private."""
+from course import *
+import collections, csv, io, re
+
+
+def matrix(check=False):
+    lessons_source=lessons();graphs=read(SRC/'inventory.json');meta=read(CHECK/'results.json');cards=read(SRC/'cards.json');review=read(CHECK/'cards.json');items=meta['workflows'];extended=meta['additional'];env=meta['env'];assert set(graphs)==set(items)
+    per_lesson=collections.defaultdict(list)
+    for key,v in graphs.items():
+        q=items[key];assert q['editor']==v['sha256'] and q['roundtrip'] and q['level']!='не проверен' and v['inputs']==q['inputs'] and v['weights']==q['weights'];per_lesson[v['topic']].append(key)
+    assert set(TOP)==set(per_lesson)|set(cards) and not set(per_lesson)&set(cards)
+    assert set(cards)==set(review['traces']) and not review['browser_errors'] and not review['submissions']
+    assert all(v['sha256']==review['traces'][k]['sha256'] and not review['traces'][k]['bad'] for k,v in cards.items())
+    assert all(k in per_lesson for k,r in TOP.items() if r['kind']=='W')
+    extra=read(SRC/'extras.json');plates=read(SRC/'plates.json');media=read(SRC/'media.json');seeds=read(CHECK/'cfg.json')['items']
+    tally=dict(chapters=len(CFG),sections=sum(len(v['groups']) for v in CFG),lessons=len(TOP),routes=len(C['routes']),editor_schemes=len(graphs),editor_topics=len(per_lesson),text_only=len(cards),card_views=review['views'],card_notes=review['note_count'],executed_graphs=sum(v['ran'] for v in items.values()),executed_topics=sum(any(items[x]['ran']for x in g)for g in per_lesson.values()),editor_only=sum(v['compiled']and not v['ran']for v in items.values()),missing_weight_graphs=sum(bool(v.get('missing'))for v in items.values()),compiled=sum(v['compiled']for v in items.values()),extra_trials=len(extended),illustrations=sum(len(group['items'])for group in plates.values()),view_sets=len(plates),media=sum(len(group['clips'])for group in media.values()),recorded_examples=sum(bool(v.get('observed'))for v in extra.values()),input_files=len(list(DATA.glob('NP-*'))),guide_images=sum(len(q)for q in read(SRC/'guides.json').values()),estimated_minutes=sum(r['minutes']for r in lessons_source.values()),actions=sum(len(r['steps']) for r in lessons_source.values()),exercise_types=dict(collections.Counter(v['kind'] for v in TOP.values())),api_exports=len(list((ROOT/'tools/api').glob('*.json'))))
+    assert tally['executed_graphs']+tally['editor_only']+tally['missing_weight_graphs']==tally['editor_schemes']
+    from wiring import matrices
+    import node_index
+    circuits=matrices(graphs);lib=node_index.index(circuits);seq=[n for group in circuits.values()for n in group]
+    tally.update(node_types=len(lib['nodes']),active_nodes=len(seq),connected_inputs=sum(len(n['in']) for n in seq),catalog_paths=sum(len(v['files'])for v in lib['nodes'].values()))
+    store(CHECK/'scope.json',tally,check)
+    rows=io.StringIO();w=csv.writer(rows,delimiter=';',lineterminator='\n');w.writerow(['Тема','Что выполнить','До начала','Что принять','Вопрос для проверки','Самостоятельная проба','Действий','Время, мин','Пакет','Наблюдавшиеся запуски','Остальные схемы','Карточка'])
+    for k,item in TOP.items():
+        r=lessons_source[k];g=per_lesson.get(k,[]);w.writerow([k,item['task'],r['need'],item['check'],r['quiz'][0],r['transfer'],len(r['steps']),r['minutes'],', '.join(g),', '.join(z for z in g if items[z]['ran']),', '.join(z for z in g if not items[z]['ran']),cards.get(k,{}).get('path','')])
+    store(CHECK/'alignment.csv','\ufeff'+rows.getvalue(),check)
+    txt=['# Охват практикума','', '[Начало](../README.md) · [Что значит проверка](../CHECKS.md) · [Задание, проверка и перенос по урокам](alignment.csv)','',f"Всего {len(TOP)} тем и {tally['actions']} пронумерованных действий. В {tally['editor_topics']} темах есть вычислительная схема, ещё в {len(cards)} — текстовая карточка. В комплекте {len(graphs)} вычислительных JSON. Из них {tally['executed_graphs']} дали результат на локальном стенде. Разные графы одного урока не считаются дополнительными уроками.",'',f"В [указателе нод](../NODES.md) — {tally['node_types']} классов, в графах — {tally['active_nodes']} вычислительных нод. Для интерактивного разбора прослежены {tally['connected_inputs']} подключённых входов. Их число не равно количеству видимых отрезков провода: оболочка подграфа делит связь на части.",'',f"Время на все уроки по отдельности: {tally['estimated_minutes']//60} ч {tally['estimated_minutes']%60} мин без ожидания генерации и подготовки среды. Это редакционная оценка, не замер учебной группы. Маршруты пересекаются; их время не складывается.",'','| Глава | Уроки | Схемы | С результатом | Только редактор | Нужны веса¹ | Карточки |','|---|---:|---:|---:|---:|---:|---:|']
+    for c in CFG:
+        names=c['items'];g=[z for t in names for z in per_lesson.get(t,[])];txt.append(f"| {c['id']} · {c['title']} | {len(names)} | {len(g)} | {sum(items[z]['ran']for z in g)} | {sum(items[z]['compiled']and not items[z]['ran']for z in g)} | {sum(bool(items[z].get('missing'))for z in g)} | {sum(t in cards for t in names)} |")
+    txt+=['','¹ В этой колонке только схемы с известным отсутствующим весом на стенде. Граф с результатом тоже может требовать ваши модели. Потребности каждого файла смотрите в [WORKFLOWS.csv](../WORKFLOWS.csv).','', '## Нет подтверждённого исполнения','', 'Открытые в редакторе и проверенные по портам, но не отправленные графы. Для каждого указаны необходимые условия, а для отсутствующих имён — точная запись загрузчика.','']
+    from handbook import describe
+    ports=read(SRC/'ports.json')
+    for k,y in items.items():
+        if y['ran']:continue
+        a=describe(k,graphs[k],y,ports);txt.append(f"- [{k} · {graphs[k]['title']}](../book/lessons/{k[:5]}.md): "+('отсутствовали '+', '.join(f'`{j}`'for j in a['missing'])+'.' if a['missing'] else ' '.join(a['warnings'])))
+    txt+=['','## Как начать без лишних ресурсов','', '1. **Нет GPU или чекпойнта.** Начните с маршрута «Первый запуск без моделей». Сохраните два PNG, укажите, какой провод надо поменять для другого превью. Для настройки изображения доступен отдельный контроль на приложенных PNG с изменением CFG. Измерьте, а не угадывайте результат.','2. **Нет звука.** Используйте рабочие дорожки и временные метки из 11.09. Сопоставьте в таблице номера кадров с `tools/timing.py`. Так можно проверить численный сдвиг независимо от слуха. Оценка разборчивости живой реплики требует прослушивания.','3. **Нет 3D-ускорения.** Сравните виды и характеристики через GLB-утилиту, затем повторите поворот в доступном просмотрщике с WebGL. Без второго шага не засчитывайте самостоятельное управление камерой.','4. **Трудно читать холст.** Откройте те же шаги отдельным Markdown, используйте поиск по имени класса, номера выходов и таблицу входов. При необходимости увеличьте страницу. Упражнения на различение цветов дублируйте сравнением значений RGB.','5. **Проверка результата.** В [таблице](alignment.csv) у каждой темы есть действие, условия, вопрос, критерий и применение в другой ситуации. Отметьте «проверено на собственном выходе» только после получения файла или текста и наблюдаемого контроля. Для проектов требуйте отдельную воспроизводимую поставку. Время и понятность инструкций для новичков пока не проверены в пилоте.','']
+    store(CHECK/'SCOPE.md','\n'.join(txt),check);print(encode(tally));return tally
+if __name__=='__main__':matrix('--check' in sys.argv)

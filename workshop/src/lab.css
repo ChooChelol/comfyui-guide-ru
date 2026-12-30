@@ -1,0 +1,65 @@
+/* Дополнения к учебной мастерской: загрузки, примеры, измерения. */
+.reading p,.page p{text-wrap:pretty}
+.reading h1,.page h1,.reading h2,main h3{text-wrap:balance}
+.reading .assignment{margin:18px 0 0;line-height:1.55}
+.reading .assignment b{color:var(--primary)}
+main :is(h1,h2,h3,button,summary,input,textarea,.source,.actionbar,select):focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+main :is(h1,h2,h3,button,a,summary,input,textarea,select,.source,.gallery,.actionbar,section){scroll-margin-top:calc(var(--head,72px) + 18px)}
+.source:focus-within{overflow:visible}
+.source .caution{color:var(--warn);padding-left:12px;border-left:3px solid currentColor;line-height:1.5;margin:12px 0;font-weight:600}
+.source p code,.meta code,.panel code,.mini code{overflow-wrap:anywhere;white-space:normal}
+.source .evidence{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;color:var(--muted);font:500 14px/1.45 'Noto Sans',system-ui,sans-serif}
+.evidence .measured{color:var(--darksel);background:var(--selected);padding:3px 8px;border-radius:4px;font-weight:650}
+.evidence .unchecked{color:var(--warn);font-weight:650}
+.source .packrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--line);background:var(--canvas)}
+.packrow .caption{max-width:48ch;margin:0}
+.source .panel .actions{margin-top:12px}.source .panel button,.source .stash button{max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.4;padding-block:10px}
+.source .stash button svg,.source .actions svg,.packrow button svg{flex-shrink:0}
+.source .stash button span,.source .actions button span{min-width:0}
+.source summary,.reading .disclosure summary{min-height:44px;line-height:1.5}
+.source details .panel{border-top:0;padding:4px 0 16px}.source details .panel p{margin-left:0;margin-right:0}
+.inline-links a{display:inline-block}
+.clipset .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:22px 18px}
+.clips figure{min-width:0;margin:0;padding:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+.clips figure:only-child{max-width:640px}
+.clips video,.clips audio{display:block;width:100%;max-width:100%;border-radius:8px;outline-offset:3px}
+.clips video{background:#12232a;object-fit:contain;aspect-ratio:5/3}
+.clips video[data-square]{aspect-ratio:1}
+.clips figcaption{font-size:15px;line-height:1.5;margin:10px 0 0}
+.clipgrab{display:flex;gap:0 12px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px}
+.clipgrab button{padding:0 4px;min-height:44px;border:0;background:transparent;color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.clipgrab button:hover{background:var(--canvas)}
+.cfgdesk{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.cfgdesk h3{margin:0 0 8px;font-size:21px}
+.cfgdesk .controller{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 16px}
+.cfgdesk .controller button{font:600 16px/1 var(--mono);flex:1;min-width:44px;min-height:44px;padding:8px}
+.cfgdesk button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--inv)}
+.cfgdesk .view{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:center}
+.cfgdesk .view img{width:100%;height:auto;display:block;border-radius:var(--radius);background:var(--canvas);aspect-ratio:1}
+.cfgdesk .view strong{font:700 26px/1.25 var(--mono)}
+.cfgdesk .view p{margin:9px 0;line-height:1.55}
+.cfgdesk .measure{color:var(--muted);font-size:14px}
+.cfgdesk .view button{margin-top:8px}
+.cfgdesk .caption{max-width:76ch}
+.gallery .figs.single{grid-template-columns:minmax(0,1fr);max-width:680px}
+.gallery .figs figure button img{object-fit:contain}
+.gallery .figs.pair.probe{grid-template-columns:minmax(0,5fr) minmax(0,3fr);align-items:start}
+.graph-viz{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0}
+.graph-viz b{font-family:var(--mono)}
+.nodegroup span{overflow-wrap:anywhere;white-space:normal;max-width:100%}
+.disclosure .nodegroup{line-height:1.8}
+.graph-preview{display:block;width:100%;margin:10px 0 0;max-width:100%;border:0;background:transparent;text-align:left;padding:0;height:auto}
+.graph-preview img{display:block;width:100%;height:auto;border-radius:6px;max-height:460px;object-fit:contain;background:#171819}
+.reading .jump{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:14px 0 0;flex-wrap:wrap}
+.jump .btn{min-height:44px}
+.packbtn{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.quickline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.quickline strong{color:var(--primary)}
+.rail .readtitle{flex:1;min-width:0;min-height:var(--linefit,auto);align-self:center;line-height:1.4}
+.rail .railhead{font-size:14px;margin:20px 12px 6px;font-weight:700;color:var(--muted)}
+.reading .inline-records{font-size:14px;color:var(--muted);margin:8px 0 14px}
+.motionless{display:none}
+@media (max-width:960px){main :is(h1,h2,h3,button,a,summary,input,textarea,select,.source,.gallery,.actionbar,section){scroll-margin-top:12px}}
+@media (max-width:690px){.cfgdesk .view{grid-template-columns:1fr;gap:12px}.cfgdesk .controller{gap:4px}.cfgdesk .controller button{min-width:38px}.cfgdesk .view strong{font-size:22px}.source .packrow{padding:12px 14px;gap:6px}.packrow button{width:100%}.clipset .clips{grid-template-columns:1fr}.source .evidence{font-size:13px}.source .panel .actions{gap:8px}.source .panel .actions button{align-items:center;justify-content:center}.reading .jump{margin-top:10px}.reading .jump .caption{margin:0}.source .panel p{font-size:15px}.clips figure{max-width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{.cfgdesk .controller,.packrow,.source .packrow,.source button,.clipgrab,.clipset video,.clipset audio,.reading .jump,.graph-preview{display:none!important}.clips figcaption{display:block}.clipset figure,.gallery figure{break-inside:avoid}.source,.source .panel,.tablebox,.source details,.reading{overflow:visible}.source{border:none}.source .panel{padding:7px 0}.tablebox table{width:100%;min-width:0;table-layout:fixed}.tablebox th,.tablebox td{white-space:normal;overflow-wrap:anywhere}.source,.source .panel{break-inside:auto}}

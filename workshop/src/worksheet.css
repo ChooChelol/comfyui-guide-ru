@@ -1,0 +1,28 @@
+.worksheet{margin:12px 0 0}
+.worksheet input,.worksheet textarea{display:block;width:100%;margin-top:5px;font:400 16px/1.5 system-ui,sans-serif;color:var(--ink)}
+.worksheet label{font:600 14px/1.5 system-ui,sans-serif;color:var(--muted)}
+.worksheet textarea{resize:vertical;min-height:96px}
+.cfg-logs{display:grid;gap:0;margin:16px 0 10px}
+.cfg-row{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding:14px 0}
+.cfg-values{display:grid;flex:1;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;gap:10px}
+.cfg-values label{min-width:0;display:grid;align-content:space-between}
+.worksheet .thumb-cfg{display:grid;justify-items:center;gap:3px;flex-shrink:0;min-width:0;max-width:84px;font:650 14px/1.5 var(--mono);cursor:zoom-in;text-decoration:none;background:transparent;color:var(--primary);padding:0;border:0}
+.worksheet .thumb-cfg img{border-radius:5px;width:84px;height:84px;display:block}
+.worksheet .thumb-cfg:hover span{text-decoration:underline;text-underline-offset:3px}
+.worksheet .caption{margin-bottom:0;font-size:14px}
+@media (max-width:780px){.cfg-values{grid-template-columns:1fr}.cfg-row{align-items:flex-start;gap:12px}.cfg-row .thumb-cfg{position:sticky;top:10px;max-width:76px}.cfg-row .thumb-cfg img{width:76px;height:76px}}
+@media print{.cfg-row,.cfg-values{display:flex;align-items:flex-start;flex-wrap:wrap;break-inside:avoid}.cfg-values label{overflow-wrap:anywhere;flex:1}.worksheet{display:none!important}}
+/* Полный размер нужен, чтобы читать реальные скриншоты холста. */
+#large[open]{display:flex;flex-direction:column;align-items:stretch;width:max-content;max-width:min(1100px,96vw);padding:14px;min-width:0;gap:12px;max-height:96vh;max-height:96dvh;overflow:hidden}
+#large .split{gap:12px;margin:0;flex-wrap:nowrap;max-width:100%;flex:none;min-width:0}
+#large #shown{max-width:min(70ch,62vw);line-height:1.45;overflow-wrap:anywhere;white-space:normal;min-width:0;font-size:15px}
+#large .zoom-options{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-shrink:0;margin-left:auto}
+#large .zoom-options button{min-height:44px;min-width:44px;white-space:nowrap;word-break:normal;overflow-wrap:normal;flex:none;padding:6px 12px}
+#large #zoom-fit{font-family:var(--mono);font-size:14px}
+#large #zoom-fit[aria-pressed=true]{background:var(--selected);color:var(--darksel);border-color:var(--primary)}
+#large #zoom-window{position:relative;max-width:100%;min-width:0;min-height:0;overflow:auto;scrollbar-color:var(--edge) var(--canvas);overscroll-behavior:contain;background:var(--canvas);border-radius:5px}
+#large #zoom-window:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+#large #image{max-width:min(1068px,calc(96vw - 32px));max-height:calc(94vh - 106px);max-height:calc(94dvh - 106px);width:auto;height:auto;display:block;margin:auto;cursor:zoom-in}
+#large[data-actual] #image{max-width:none;max-height:none;cursor:zoom-out}
+@media (max-width:666px){#large[open]{padding:10px;gap:9px}#large .split{flex-direction:column;gap:6px;align-items:stretch}#large #shown{max-width:100%;font-size:14px;max-height:24vh;overflow:auto}#large .zoom-options{width:100%;margin-left:0;justify-content:space-between}#large #image{max-height:calc(94vh - 156px);max-height:calc(94dvh - 156px);max-width:calc(96vw - 24px)}}
+@media (max-height:400px){#large #shown{max-height:54px;overflow:auto}#large .split{flex-direction:row;align-items:center}#large .zoom-options{width:auto;gap:6px}#large .zoom-options button{padding-inline:7px}#large #image{max-height:calc(93vh - 90px)}}

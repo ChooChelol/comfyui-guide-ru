@@ -1,0 +1,38 @@
+/* Монтажная линейка у видео, шкала пиков у звука. Кнопки не закрывают кадр. */
+.clipset .player{position:relative;display:grid;grid-template-columns:minmax(0,1fr);background:var(--canvas);border:1px solid var(--line);border-radius:8px;min-width:0;color:var(--ink)}
+.clipset .player video{border-radius:7px 7px 0 0;cursor:pointer;width:100%;height:auto;max-height:58vh;object-fit:contain;display:block}
+.clipset .player audio{display:none}
+.clipset .trackbar{display:grid;gap:0;padding:4px 10px 6px;grid-template-columns:minmax(0,1fr)}
+.clipset .deck,.clipset .clockrow{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;flex-wrap:wrap}
+.clipset .clockrow{font:500 13px/1.4 var(--mono);color:var(--muted);gap:0 10px;padding:4px 2px 0;font-variant-numeric:tabular-nums}
+.clipset .clockrow strong{font:inherit;font-weight:650;color:var(--ink)}
+.clipset .player button{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;flex:none;border:0;background:transparent;color:var(--ink);border-radius:6px;line-height:1;font-family:var(--mono);font-size:14px}
+.clipset .player button:hover{background:var(--selected);color:var(--darksel)}
+.clipset .player button[data-op=play]{background:var(--primary);color:var(--inv)}
+.clipset .player button[data-op=play]:hover{filter:brightness(.93)}
+.clipset .player button[aria-pressed=true]:not([data-op=play]){background:var(--selected);color:var(--darksel)}
+.clipset .player button svg{width:20px;height:20px;fill:none;stroke-width:1.9;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.clipset .transport,.clipset .modes{display:flex;align-items:center;gap:2px;max-width:100%}
+.clipset .deck{gap:4px 0;margin-top:1px}
+.clipset .deck .rate{width:50px}
+.clipset .scrub{height:44px;display:grid;place-items:center;isolation:isolate;position:relative;border-radius:4px;margin:1px 5px 0;--pos:0%}
+.clipset .scrub:before,.clipset .scrub:after{content:'';position:absolute;inset:auto 0;height:3px;background:var(--edge);pointer-events:none;border-radius:2px;z-index:-1}
+.clipset .scrub:after{background:var(--primary);width:var(--pos);right:auto;left:0}
+.clipset .scrub.wave{height:62px}
+.clipset .scrub.wave:before,.clipset .scrub.wave:after{height:1px}
+.clipset .scrub .peaks{position:absolute;width:100%;height:100%;color:var(--primary);z-index:-1;pointer-events:none;stroke-width:0;fill:currentColor;opacity:.8}
+.clipset .scrub .pointer{position:absolute;bottom:2px;top:2px;left:var(--pos);border-left:2px solid var(--ink);pointer-events:none;margin-left:-1px}
+.clipset .scrub .pointer:after{content:'';display:block;background:var(--primary);width:12px;height:12px;position:absolute;left:-7px;top:50%;margin-top:-6px;box-shadow:0 0 0 2px var(--canvas);border-radius:50%}
+.clipset .wave .pointer:after{height:5px;width:10px;left:-6px;margin:0;top:-2px;border-radius:1px}
+.clipset .scrub input{display:block;width:calc(100% + 16px);min-width:0;max-width:none;appearance:none;-webkit-appearance:none;opacity:0;cursor:pointer;height:100%;position:absolute;margin:0;padding:0;left:-8px;top:0;touch-action:pan-y}
+.clipset .scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:42px}
+.clipset .scrub input::-moz-range-thumb{width:16px;border:0}
+.clipset .scrub:focus-within{outline:3px solid var(--ring);outline-offset:1px}
+.clipset .player .play-error{font-size:14px;color:var(--warn);padding:4px 0;margin:0;line-height:1.45}
+.clipset .player .play-error:empty{display:none}
+.clipset .player:fullscreen{border:0;border-radius:0;background:#10171a;grid-template-rows:minmax(0,1fr) auto;align-content:stretch}
+.clipset .player:fullscreen video{max-height:100%;height:100%;width:100%;border-radius:0}
+.clipset .player:fullscreen .trackbar{background:var(--canvas);padding:10px max(16px,5vw) max(10px,env(safe-area-inset-bottom))}
+.clipset .mixer-help{margin:8px 0 16px;line-height:1.5;color:var(--muted);font-size:14px;max-width:82ch}
+@media (forced-colors:active){.clipset .scrub input{appearance:auto;opacity:1}.clipset .scrub .pointer{display:none}.clipset .player button{border:1px solid ButtonText}}
+@media print{.clipset .player,.clipset .mixer-help{display:none!important}}

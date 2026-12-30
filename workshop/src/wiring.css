@@ -1,0 +1,31 @@
+/* Читаем один узел и его непосредственных соседей. Дальними связями полотно не загромождаем. */
+.reading .source .trace{margin:8px 0 0;padding:0;min-width:0;border-top:1px solid var(--line);border-bottom:0;overflow:visible}
+.source .trace>summary{padding:10px 0;font-weight:650;font-size:15px;line-height:1.55}
+.source .trace .wire-help{font-size:14px;color:var(--muted);max-width:76ch;line-height:1.55;margin:6px 0 12px}
+.source .wiretools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:10px 0 12px}
+.source .trace select{font-size:16px;min-height:44px;width:100%;max-width:100%;min-width:0;padding:6px 9px;border-radius:6px;background:var(--surface);border:1px solid var(--edge);text-overflow:ellipsis;cursor:pointer}
+.source .trace .wiretools button{padding:0 12px;font-size:14px;min-height:44px}
+.trace .schematic{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.08fr) 24px minmax(0,1fr);align-items:center;min-width:0;isolation:isolate;padding:4px 0 2px}
+.trace .focusnode{padding:14px 12px;border-radius:7px;background:var(--selected);color:var(--darksel);border:1px solid currentColor;min-width:0;overflow-wrap:anywhere;line-height:1.5;scroll-margin-top:calc(var(--head,72px) + 12px)}
+.trace .focusnode:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.trace .focusnode .selected-key{display:block;font:650 15px/1.5 var(--mono)}
+.trace .nodeid,.trace .pinname{font:500 13px/1.45 var(--mono);color:var(--primary);overflow-wrap:anywhere;white-space:normal}
+.trace .node-role{display:block;font-size:14px;margin-top:8px}
+.trace .pincol{display:flex;flex-direction:column;gap:6px;min-width:0}
+.trace .pincol>strong{font-size:13px;font-weight:640;color:var(--muted)}
+.trace .pincol .none{font-size:14px;color:var(--muted);overflow-wrap:anywhere;border-left:2px solid var(--line);padding-left:8px}
+.source .trace .pincol .pin{display:block;width:100%;min-height:48px;line-height:1.45;overflow-wrap:anywhere;word-break:normal;padding:9px 10px;font-size:14px;color:var(--ink);background:var(--canvas);border:1px solid var(--line);border-radius:6px}
+.source .trace .pincol .pin:hover{border-color:var(--primary);background:var(--selected)}
+.trace .pin span{display:block;min-width:0}
+.trace .pin .socket{font-size:13px;font-weight:580;margin-top:4px;line-height:1.45}
+.trace .pin .from{font:400 12px/1.4 var(--mono);color:var(--muted);margin:2px 0 0}
+.trace .arrow{display:flex;align-items:center;width:24px;color:var(--primary);justify-content:center}
+.trace .arrow svg{width:24px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.trace .set-head{display:block;font-size:14px;line-height:1.5;margin:16px 0 6px}
+.trace .settings{display:grid;grid-template-columns:minmax(110px,36%) minmax(0,1fr);margin:0;padding:0;font:400 14px/1.55 var(--mono);color:var(--ink);word-break:normal;overflow-wrap:anywhere;white-space:pre-wrap}
+.trace .settings dt,.trace .settings dd{margin:0;border-top:1px solid var(--line);padding:7px 0;min-width:0}
+.trace .settings dt{color:var(--muted);padding-right:10px}
+.trace .settings dd{user-select:all;white-space:pre-wrap}
+.trace .trace-foot{font-size:14px;color:var(--muted);margin:9px 0 5px}
+@media (max-width:760px){.trace .schematic{display:flex;flex-direction:column;align-items:stretch}.trace .arrow{transform:rotate(90deg);height:28px;align-self:center}.trace .pincol{gap:4px}.trace .focusnode{scroll-margin-top:16px}.source .trace .pincol .pin{padding:8px 10px}.trace .pin .socket,.trace .pin .from{display:inline;margin-right:6px}.trace .focusnode .selected-key{font-size:16px}.trace .node-role{margin-top:4px}.trace .settings{font-size:13px;grid-template-columns:minmax(85px,36%) minmax(0,1fr)}.source .trace .wiretools button{padding:0 9px}}
+@media print{.trace{display:none!important}}

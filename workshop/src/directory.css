@@ -1,0 +1,20 @@
+/* Указатель классов в справочнике. */
+.catalog .finder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 0}
+.catalog .finder label{display:flex;flex-direction:column;gap:6px;min-width:0;font:600 14px/1.5 system-ui,sans-serif;color:var(--muted)}
+.catalog .finder input,.catalog .finder select{display:block;color:var(--ink);font-weight:400;width:100%;text-overflow:ellipsis;min-height:44px;font-size:16px}
+.catalog .node-index [hidden],.catalog [hidden]{display:none!important}
+.catalog .node-index .sectionline{margin:18px 0 28px;padding-top:20px}
+.catalog .node-class{font:600 15px/1.5 var(--mono);overflow-wrap:anywhere;white-space:normal}
+.catalog .node-total{font-weight:430;font-size:14px;color:var(--muted);margin-left:12px;white-space:nowrap;display:inline-block}
+.catalog .ports{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:14px;align-items:baseline;color:var(--muted)}
+.catalog .ports code{color:var(--ink);overflow-wrap:anywhere}
+.catalog .class-explain p{margin:0 0 12px;overflow-wrap:anywhere}
+.catalog .class-explain .mini{font-size:14px;margin:14px 0 6px;font-weight:650}
+.catalog .class-explain{margin:0 10px 20px 20px}
+.catalog .jump-list{max-height:360px;overflow:auto;scrollbar-width:thin;padding:0 8px}
+.catalog .entry-node{display:grid;grid-template-columns:minmax(6em,max-content) 1fr;gap:8px;align-items:center;padding:8px 0;min-height:44px;font-size:15px;line-height:1.55;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.catalog .entry-node:hover{background:var(--canvas)}
+.catalog .entry-node .num{font-family:var(--mono);font-size:14px}
+.source .trace .node-note{border-left:3px solid var(--primary);padding:0 0 0 12px;margin:14px 0 16px}
+.source .trace .node-note p{font-size:15px;margin:6px 0;line-height:1.55;max-width:78ch}
+@media (max-width:680px){.catalog .finder{grid-template-columns:1fr;gap:10px}.catalog .class-explain{margin:0 0 20px}.catalog .entry-node{grid-template-columns:1fr;gap:0}.catalog .node-total{margin:0 6px 0 8px}}

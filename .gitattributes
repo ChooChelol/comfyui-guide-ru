@@ -1,0 +1,16 @@
+# Keep the offline edition byte-for-byte identical to the release on every OS.
+* text=auto eol=lf
+workshop/** -text
+workshop/START.html binary linguist-generated=true
+workshop/book/lessons/** linguist-documentation=true
+workshop/book/workflows/** linguist-generated=true
+workshop/book/cards/** linguist-generated=true
+workshop/src/vendor/** linguist-vendored=true
+workshop/verification/** linguist-generated=true
+*.png binary
+*.webp binary
+*.mp4 binary
+*.flac binary
+*.wav binary
+*.latent binary
+*.glb binary
